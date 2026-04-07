@@ -1,0 +1,1093 @@
+import { useState, useEffect, useRef } from “react”;
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const SYLLABUS = {
+4: [
+{
+topic: “Living Things and Their Environment”,
+subtopics: [“Habitats”, “Food Chains & Food Webs”, “Adaptation”],
+objectives: [“Identify different types of habitats”, “Construct and interpret food chains”, “Explain how organisms are adapted to their environment”],
+weeks: [1, 2, 3]
+},
+{
+topic: “Plants”,
+subtopics: [“Parts of a Flowering Plant”, “Photosynthesis”, “Reproduction in Plants”],
+objectives: [“Label parts of a flowering plant”, “Describe the process of photosynthesis”, “Identify methods of plant reproduction”],
+weeks: [4, 5, 6]
+},
+{
+topic: “Materials and Their Properties”,
+subtopics: [“Properties of Materials”, “Changes in Materials”, “Uses of Materials”],
+objectives: [“Classify materials by their properties”, “Describe reversible and irreversible changes”, “Match materials to suitable uses”],
+weeks: [7, 8, 9]
+},
+{
+topic: “Forces and Motion”,
+subtopics: [“Types of Forces”, “Effects of Forces”, “Friction”],
+objectives: [“Identify different types of forces”, “Describe how forces affect motion”, “Explain the role of friction in everyday life”],
+weeks: [10, 11, 12]
+},
+{
+topic: “Light and Shadow”,
+subtopics: [“Sources of Light”, “How Light Travels”, “Shadows”],
+objectives: [“Classify sources of light”, “Explain that light travels in straight lines”, “Investigate shadow formation”],
+weeks: [13, 14]
+},
+{
+topic: “Electricity”,
+subtopics: [“Simple Circuits”, “Conductors & Insulators”, “Safety”],
+objectives: [“Build a simple electric circuit”, “Distinguish conductors from insulators”, “Apply electrical safety rules”],
+weeks: [15, 16]
+},
+],
+5: [
+{
+topic: “Life Cycles”,
+subtopics: [“Life Cycle of Mammals”, “Life Cycle of Insects”, “Life Cycle of Frogs”],
+objectives: [“Compare life cycles of different organisms”, “Identify stages in metamorphosis”, “Explain how life cycles ensure species survival”],
+weeks: [1, 2, 3]
+},
+{
+topic: “Human Body Systems”,
+subtopics: [“Digestive System”, “Circulatory System”, “Respiratory System”],
+objectives: [“Trace the journey of food through the digestive system”, “Describe the function of the heart and blood vessels”, “Explain how breathing supplies oxygen to the body”],
+weeks: [4, 5, 6, 7]
+},
+{
+topic: “Mixtures and Separation”,
+subtopics: [“Types of Mixtures”, “Filtration”, “Evaporation”, “Distillation”],
+objectives: [“Identify mixtures in everyday life”, “Select appropriate separation methods”, “Carry out simple separation techniques”],
+weeks: [8, 9, 10]
+},
+{
+topic: “Earth and Beyond”,
+subtopics: [“The Solar System”, “Earth’s Movement”, “Day and Night”, “Seasons”],
+objectives: [“Name planets in the Solar System”, “Explain rotation and revolution of Earth”, “Relate Earth’s movements to day/night and seasons”],
+weeks: [11, 12, 13]
+},
+{
+topic: “Sound”,
+subtopics: [“Production of Sound”, “Propagation of Sound”, “Loudness and Pitch”],
+objectives: [“Describe how sound is produced”, “Explain how sound travels through different media”, “Distinguish between loudness and pitch”],
+weeks: [14, 15, 16]
+},
+],
+6: [
+{
+topic: “2.5 Electricity — Electrical Energy”,
+theme: “Theme 2: Energy and Forces”,
+subtopics: [“2.5.1 Electrical Energy”],
+objectives: [
+“State that electricity is a form of energy”,
+“List home appliances that use electricity and trace energy conversions”,
+“List sources of electricity (power station, batteries, dry cells, solar cells)”,
+“Suggest ways of saving electricity at home and school”,
+],
+weeks: [1, 2]
+},
+{
+topic: “2.5 Electricity — Electric Circuits”,
+theme: “Theme 2: Energy and Forces”,
+subtopics: [“2.5.2 Electric Circuits”],
+objectives: [
+“Set up a simple electric circuit using a battery, a bulb and wires”,
+“Recognise that electricity can only flow in a complete circuit”,
+“Construct a simple switch and set up a circuit including the switch”,
+“Use symbols to represent components in a simple electric circuit”,
+“Investigate effects of increasing the number of bulbs and batteries in series”,
+],
+weeks: [3, 4]
+},
+{
+topic: “2.5 Electricity — Conductors & Non-Conductors”,
+theme: “Theme 2: Energy and Forces”,
+subtopics: [“2.5.3 Conductors and Non-Conductors of Electricity”],
+objectives: [
+“Set up an electric circuit to identify materials as conductors and non-conductors”,
+“Define conductors as materials that allow electricity to pass through, and non-conductors as materials that do not”,
+“Show awareness of safety precautions when using home electrical appliances”,
+],
+weeks: [5, 6]
+},
+{
+topic: “3.3.1 The Earth and the Sun”,
+theme: “Theme 3: Cycles — Planets and Cycles in the Solar System”,
+subtopics: [“3.3.1 The Earth and the Sun”],
+objectives: [
+“Explain and demonstrate the occurrence of night and day due to Earth’s rotation on its axis”,
+“State that each rotation of the Earth takes 24 hours”,
+“State that the sun rises in the east and sets in the west”,
+“Demonstrate that as the Earth rotates, it simultaneously revolves around the sun”,
+“Relate the orbit of the Earth around the sun to the number of days in our calendar”,
+],
+weeks: [7, 8]
+},
+{
+topic: “3.3.2 The Moon and the Earth”,
+theme: “Theme 3: Cycles — Planets and Cycles in the Solar System”,
+subtopics: [“3.3.2 The Moon and the Earth”],
+objectives: [
+“State that the moon revolves around the Earth and each revolution takes approximately 28 days”,
+“Relate the phases of the moon to its movement around the Earth (full moon, new moon, half moon, crescent moon)”,
+“Observe and record the phases of the moon”,
+],
+weeks: [9]
+},
+{
+topic: “3.3.3 Our Solar System”,
+theme: “Theme 3: Cycles — Planets and Cycles in the Solar System”,
+subtopics: [“3.3.3 Our Solar System”],
+objectives: [
+“State that the sun, Earth and moon are part of the Solar System”,
+“State that the sun is a star that gives out heat and light energy”,
+“Relate the size of the sun to that of the Earth and state the distance of the sun to the Earth”,
+“State that there are eight planets in our solar system and all planets revolve around the sun”,
+“Make a model of the solar system to show the relative positions of the planets”,
+“State that other objects (asteroids, comets) appear in cycles”,
+“Recognise that life exists on Earth because of its position from the sun and the atmosphere around it”,
+],
+weeks: [10, 11]
+},
+{
+topic: “3.4.4 Conservation of Water”,
+theme: “Theme 3: Cycles — Water”,
+subtopics: [“3.4.4 Conservation of Water”],
+objectives: [
+“Show understanding of the importance of water”,
+“Identify uses of water (drinking, domestic use, agriculture, hydro-electricity, recreation)”,
+“Show understanding of the importance of conserving water and give examples of ways to conserve it”,
+],
+weeks: [12]
+},
+{
+topic: “4.1.3 Drugs”,
+theme: “Theme 4: Personal Health and the Environment”,
+subtopics: [“4.1.3 Drugs”],
+objectives: [
+“Differentiate between medicinal drugs and harmful drugs”,
+“Be aware that medicines such as antibiotics should be taken as prescribed”,
+“Recognise that alcohol, cigarettes and illicit drugs can harm the body”,
+“Recognise the importance of healthy habits such as cleaning body parts with soap and water”,
+“Recognise that passive smoking is harmful”,
+“Be aware of the presence and consequences of drug trafficking”,
+“Discuss why alcohol is harmful from health, religious, social and cultural perspectives”,
+],
+weeks: [13, 14, 15]
+},
+{
+topic: “4.2 Health and the Environment”,
+theme: “Theme 4: Personal Health and the Environment”,
+subtopics: [“4.2 Health and the Environment”],
+objectives: [
+“Recognise that the environment includes space and conditions”,
+“State that the environment can change naturally or be influenced by humans”,
+“Recognise that changes in the environment can harm the environment and affect personal health”,
+“Give examples of how pollution can create health problems and damage the environment”,
+“Engage in the care and protection of the local environment”,
+“Identify three ways science and technology can help protect and improve the environment”,
+“Be aware of the need to conserve natural resources (water, fuel, rainforests)”,
+],
+weeks: [16, 17, 18, 19]
+},
+{
+topic: “5.3.1 Electrical System”,
+theme: “Theme 5: Systems — Man-Made Systems”,
+subtopics: [“5.3.1 Electrical System”],
+objectives: [
+“Understand that an electrical system consists of different electrical parts joined to perform a function”,
+“Construct two models of simple electrical systems using basic components (wires, switch, battery, bulb/buzzer/motor)”,
+“Relate the parts of a simple household circuit to a simple electrical system”,
+],
+weeks: [20, 21]
+},
+{
+topic: “5.3.2 Mechanical System”,
+theme: “Theme 5: Systems — Man-Made Systems”,
+subtopics: [“5.3.2 Mechanical System”],
+objectives: [
+“Understand that a mechanical system consists of different mechanical parts joined to perform a function”,
+“Construct two models of simple mechanical systems (pulley, windmill, parachute, sailing boat, inclined plane)”,
+],
+weeks: [22, 23]
+},
+{
+topic: “5.3.3 Machines”,
+theme: “Theme 5: Systems — Man-Made Systems”,
+subtopics: [“5.3.3 Machines”],
+objectives: [
+“Recognise that a machine makes work easier”,
+“Manipulate simple machines to determine their uses (lever, pulley, wheel & axle, inclined plane, gears, wedge, screw)”,
+“State that a machine consists of one or more systems”,
+“Identify simple machines in everyday systems (bicycle, hand drill, mechanical clock, lawn mower, windmill, crane, film projector)”,
+],
+weeks: [24, 25]
+},
+]
+};
+
+const BRUNEI_HOLIDAYS_2025 = [
+{ date: “2025-01-01”, name: “New Year’s Day” },
+{ date: “2025-01-29”, name: “Chinese New Year” },
+{ date: “2025-02-23”, name: “National Day” },
+{ date: “2025-03-31”, name: “Nuzul Al-Quran” },
+{ date: “2025-04-01”, name: “First Day of Ramadan (school adjustment)” },
+{ date: “2025-05-01”, name: “Royal Brunei Armed Forces Day” },
+{ date: “2025-05-31”, name: “Hari Raya Aidilfitri (Day 1)” },
+{ date: “2025-06-01”, name: “Hari Raya Aidilfitri (Day 2)” },
+{ date: “2025-07-15”, name: “Sultan’s Birthday” },
+{ date: “2025-08-07”, name: “Hari Raya Aidiladha” },
+{ date: “2025-08-27”, name: “Awal Muharram” },
+{ date: “2025-11-05”, name: “Birthday of Prophet Muhammad (s.a.w.)” },
+{ date: “2025-12-25”, name: “Christmas Day” },
+];
+
+const SCHOOL_TERMS_2025 = [
+{ name: “Term 1”, start: “2025-01-06”, end: “2025-03-21” },
+{ name: “Term 2”, start: “2025-04-07”, end: “2025-06-20” },
+{ name: “Term 3”, start: “2025-07-07”, end: “2025-09-19” },
+{ name: “Term 4”, start: “2025-10-06”, end: “2025-12-12” },
+];
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+
+function getWeekDates(year, weekNum) {
+const jan6 = new Date(2025, 0, 6);
+const start = new Date(jan6);
+start.setDate(jan6.getDate() + (weekNum - 1) * 7);
+const end = new Date(start);
+end.setDate(start.getDate() + 4);
+const fmt = (d) => d.toLocaleDateString(“en-GB”, { day: “2-digit”, month: “short” });
+return `${fmt(start)} – ${fmt(end)}`;
+}
+
+function getTopicForWeek(yearLevel, week) {
+const topics = SYLLABUS[yearLevel];
+for (const t of topics) {
+if (t.weeks.includes(week)) return t;
+}
+return null;
+}
+
+function getHolidayForWeek(weekNum) {
+const jan6 = new Date(2025, 0, 6);
+const start = new Date(jan6);
+start.setDate(jan6.getDate() + (weekNum - 1) * 7);
+const end = new Date(start);
+end.setDate(start.getDate() + 4);
+return BRUNEI_HOLIDAYS_2025.filter(h => {
+const hd = new Date(h.date);
+return hd >= start && hd <= end;
+});
+}
+
+// ─── API ──────────────────────────────────────────────────────────────────────
+
+async function callClaude(systemPrompt, userPrompt) {
+const res = await fetch(“https://api.anthropic.com/v1/messages”, {
+method: “POST”,
+headers: { “Content-Type”: “application/json” },
+body: JSON.stringify({
+model: “claude-sonnet-4-20250514”,
+max_tokens: 1000,
+system: systemPrompt,
+messages: [{ role: “user”, content: userPrompt }],
+}),
+});
+const data = await res.json();
+return data.content?.map(b => b.text || “”).join(”\n”) || “”;
+}
+
+// ─── COMPONENTS ──────────────────────────────────────────────────────────────
+
+const NAV_ITEMS = [“Dashboard”, “Scheme of Work”, “Lesson Generator”, “Quiz Builder”, “Resources”];
+
+const ICONS = {
+Dashboard: “🏠”,
+“Scheme of Work”: “📅”,
+“Lesson Generator”: “📝”,
+“Quiz Builder”: “❓”,
+Resources: “📚”,
+};
+
+function Sidebar({ active, setActive }) {
+return (
+<aside style={{
+width: 220, minHeight: “100vh”, background: “#0f2027”,
+display: “flex”, flexDirection: “column”, padding: “24px 0”,
+borderRight: “1px solid #1e3a4a”, flexShrink: 0,
+}}>
+<div style={{ padding: “0 20px 28px”, borderBottom: “1px solid #1e3a4a” }}>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4”, fontFamily: “‘Courier Prime’, monospace”, marginBottom: 4 }}>BRUNEI MoE</div>
+<div style={{ fontSize: 18, fontWeight: 800, color: “#fff”, fontFamily: “‘Playfair Display’, serif”, lineHeight: 1.2 }}>SciTeach<br /><span style={{ color: “#4ecdc4” }}>Pro</span></div>
+<div style={{ fontSize: 10, color: “#7a9db5”, marginTop: 6, letterSpacing: 1 }}>Year 4 · 5 · 6</div>
+</div>
+<nav style={{ flex: 1, padding: “16px 0” }}>
+{NAV_ITEMS.map(item => (
+<button key={item} onClick={() => setActive(item)} style={{
+width: “100%”, textAlign: “left”, padding: “12px 20px”,
+background: active === item ? “linear-gradient(90deg,#4ecdc4 0%,#44a8a0 100%)” : “transparent”,
+border: “none”, color: active === item ? “#0f2027” : “#a0c4d8”,
+fontFamily: “‘DM Sans’, sans-serif”, fontSize: 13, fontWeight: active === item ? 700 : 400,
+cursor: “pointer”, display: “flex”, alignItems: “center”, gap: 10,
+borderRadius: active === item ? “0 20px 20px 0” : 0,
+marginRight: active === item ? 12 : 0,
+transition: “all 0.2s”,
+}}>
+<span style={{ fontSize: 16 }}>{ICONS[item]}</span> {item}
+</button>
+))}
+</nav>
+<div style={{ padding: “16px 20px”, borderTop: “1px solid #1e3a4a” }}>
+<div style={{ fontSize: 10, color: “#4a6a7a”, lineHeight: 1.5 }}>Aligned with<br />BTS-TPA 2.0 &<br />Lesson Scrutiny 2025</div>
+</div>
+</aside>
+);
+}
+
+function Badge({ children, color = “#4ecdc4” }) {
+return (
+<span style={{
+background: color + “22”, color, border: `1px solid ${color}44`,
+borderRadius: 20, padding: “2px 10px”, fontSize: 10, fontWeight: 700, letterSpacing: 0.5,
+}}>{children}</span>
+);
+}
+
+function Card({ children, style = {} }) {
+return (
+<div style={{
+background: “#162535”, border: “1px solid #1e3a4a”, borderRadius: 12,
+padding: 20, …style
+}}>{children}</div>
+);
+}
+
+function Dashboard({ setActive, setYear, setSelectedWeek }) {
+const stats = [
+{ label: “Total Topics”, value: Object.values(SYLLABUS).flat().length, color: “#4ecdc4” },
+{ label: “Year Levels”, value: 3, color: “#ff6b9d” },
+{ label: “Lesson Plans”, value: “∞”, color: “#ffd93d” },
+{ label: “Quiz Types”, value: 4, color: “#a8ff78” },
+];
+
+return (
+<div>
+<div style={{ marginBottom: 32 }}>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4”, marginBottom: 8 }}>WELCOME BACK</div>
+<h1 style={{ fontSize: 32, fontWeight: 900, color: “#fff”, fontFamily: “‘Playfair Display’, serif”, margin: 0 }}>
+Brunei Primary Science <span style={{ color: “#4ecdc4” }}>Hub</span>
+</h1>
+<p style={{ color: “#7a9db5”, marginTop: 8, fontSize: 14 }}>
+AI-powered lesson planning · Scheme of Work · Quizzes · Resources
+</p>
+</div>
+
+```
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 28 }}>
+    {stats.map(s => (
+      <Card key={s.label} style={{ textAlign: "center" }}>
+        <div style={{ fontSize: 36, fontWeight: 900, color: s.color, fontFamily: "'Playfair Display', serif" }}>{s.value}</div>
+        <div style={{ fontSize: 11, color: "#7a9db5", marginTop: 4, letterSpacing: 1 }}>{s.label}</div>
+      </Card>
+    ))}
+  </div>
+
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 28 }}>
+    {[4, 5, 6].map(yr => (
+      <Card key={yr} style={{ cursor: "pointer", transition: "border 0.2s", borderColor: "#2a4a5e" }}
+        onClick={() => { setYear(yr); setActive("Scheme of Work"); }}>
+        <div style={{ fontSize: 11, color: "#4ecdc4", letterSpacing: 2, marginBottom: 8 }}>YEAR</div>
+        <div style={{ fontSize: 48, fontWeight: 900, color: "#fff", fontFamily: "'Playfair Display', serif", lineHeight: 1 }}>{yr}</div>
+        <div style={{ fontSize: 12, color: "#7a9db5", marginTop: 8 }}>{SYLLABUS[yr].length} Topics · {SYLLABUS[yr].reduce((a,t)=>a+t.weeks.length,0)} Weeks</div>
+        <div style={{ marginTop: 12, display: "flex", gap: 6, flexWrap: "wrap" }}>
+          {SYLLABUS[yr].slice(0,3).map(t => <Badge key={t.topic}>{t.topic.split(" ")[0]}</Badge>)}
+        </div>
+      </Card>
+    ))}
+  </div>
+
+  <Card>
+    <div style={{ fontSize: 12, fontWeight: 700, color: "#4ecdc4", marginBottom: 16, letterSpacing: 1 }}>QUICK START</div>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      {[
+        { label: "📅 View Scheme of Work", tab: "Scheme of Work" },
+        { label: "📝 Generate Lesson Plan", tab: "Lesson Generator" },
+        { label: "❓ Build a Quiz", tab: "Quiz Builder" },
+        { label: "📚 Browse Resources", tab: "Resources" },
+      ].map(b => (
+        <button key={b.tab} onClick={() => setActive(b.tab)} style={{
+          background: "linear-gradient(135deg,#4ecdc4,#44a8a0)",
+          border: "none", borderRadius: 8, padding: "10px 18px",
+          color: "#0f2027", fontWeight: 700, fontSize: 13, cursor: "pointer",
+          fontFamily: "'DM Sans', sans-serif",
+        }}>{b.label}</button>
+      ))}
+    </div>
+  </Card>
+</div>
+```
+
+);
+}
+
+function SchemeOfWork({ year, setYear }) {
+const totalWeeks = SYLLABUS[year].reduce((a, t) => a + t.weeks.length, 0);
+
+return (
+<div>
+<div style={{ display: “flex”, alignItems: “center”, justifyContent: “space-between”, marginBottom: 24 }}>
+<div>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4” }}>AUTO-GENERATED</div>
+<h2 style={{ fontSize: 26, fontWeight: 900, color: “#fff”, margin: 0, fontFamily: “‘Playfair Display’, serif” }}>
+Scheme of Work — Year {year}
+</h2>
+<p style={{ color: “#7a9db5”, fontSize: 13, margin: “4px 0 0” }}>2025 Academic Year · Brunei Primary Science Syllabus</p>
+</div>
+<div style={{ display: “flex”, gap: 10 }}>
+{[4, 5, 6].map(y => (
+<button key={y} onClick={() => setYear(y)} style={{
+padding: “8px 20px”, borderRadius: 20, border: `1px solid ${y === year ? "#4ecdc4" : "#2a4a5e"}`,
+background: y === year ? “#4ecdc4” : “transparent”,
+color: y === year ? “#0f2027” : “#7a9db5”,
+fontWeight: 700, cursor: “pointer”, fontSize: 13,
+}}>Year {y}</button>
+))}
+</div>
+</div>
+
+```
+  <div style={{ overflowX: "auto" }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+      <thead>
+        <tr style={{ background: "#0f2027" }}>
+          {(year === 6
+            ? ["Week", "Date", "Theme", "Topic / Sub-topic", "Learning Objectives", "Notes"]
+            : ["Week", "Date", "Topic", "Sub-topics", "Learning Objectives", "Notes"]
+          ).map(h => (
+            <th key={h} style={{
+              padding: "12px 14px", textAlign: "left", color: "#4ecdc4",
+              fontFamily: "'Courier Prime', monospace", fontSize: 10, letterSpacing: 1,
+              borderBottom: "2px solid #1e3a4a",
+            }}>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: totalWeeks }, (_, i) => i + 1).map(week => {
+          const topic = getTopicForWeek(year, week);
+          const holidays = getHolidayForWeek(week);
+          const isHoliday = holidays.length > 0;
+          return (
+            <tr key={week} style={{
+              background: isHoliday ? "#1a0f2e" : week % 2 === 0 ? "#162535" : "#12202e",
+              borderBottom: "1px solid #1e3a4a", verticalAlign: "top",
+            }}>
+              <td style={{ padding: "10px 14px", color: "#4ecdc4", fontWeight: 700, whiteSpace: "nowrap" }}>{week}</td>
+              <td style={{ padding: "10px 14px", color: "#a0c4d8", whiteSpace: "nowrap" }}>{getWeekDates(year, week)}</td>
+              {year === 6 && (
+                <td style={{ padding: "10px 14px", color: "#ffd93d", fontSize: 11, minWidth: 130 }}>
+                  {topic?.theme || "—"}
+                </td>
+              )}
+              <td style={{ padding: "10px 14px", minWidth: 160 }}>
+                <div style={{ color: "#fff", fontWeight: 600 }}>{topic?.topic || "—"}</div>
+                {topic?.subtopics && (
+                  <div style={{ marginTop: 4 }}>
+                    {topic.subtopics.map(s => <div key={s} style={{ color: "#7a9db5", fontWeight: 400, fontSize: 11 }}>• {s}</div>)}
+                  </div>
+                )}
+              </td>
+              <td style={{ padding: "10px 14px", color: "#7a9db5", minWidth: 280 }}>
+                {topic ? topic.objectives.map(o => <div key={o} style={{ marginBottom: 3 }}>✓ {o}</div>) : "—"}
+              </td>
+              <td style={{ padding: "10px 14px" }}>
+                {isHoliday && holidays.map(h => (
+                  <Badge key={h.name} color="#ff6b9d">{h.name}</Badge>
+                ))}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <div style={{ marginTop: 16, display: "flex", gap: 16 }}>
+    <Badge color="#ff6b9d">🔴 Public Holiday</Badge>
+    <Badge color="#ffd93d">⚠️ Adjust lessons as needed</Badge>
+    <Badge color="#4ecdc4">✅ BTS-TPA 2.0 Aligned</Badge>
+  </div>
+</div>
+```
+
+);
+}
+
+function LessonGenerator({ year, setYear }) {
+const [selectedTopic, setSelectedTopic] = useState(null);
+const [lesson, setLesson] = useState(””);
+const [loading, setLoading] = useState(false);
+const [step, setStep] = useState(“select”);
+
+const topics = SYLLABUS[year];
+
+async function generateLesson(topic) {
+setSelectedTopic(topic);
+setStep(“loading”);
+setLoading(true);
+setLesson(””);
+
+```
+const system = `You are an expert Brunei primary school Science teacher and curriculum specialist. 
+```
+
+You create detailed, high-quality lesson plans aligned with the Brunei Primary Science Syllabus, BTS-TPA 2.0, and Lesson Scrutiny 2025.
+Write professional, humanised lesson plans that reflect Grade 4–5 quality teaching.
+Use clear headings and structure. Be detailed but practical.`;
+
+```
+const prompt = `Create a DETAILED 2-DAY LESSON PLAN for Year ${year} Science topic: "${topic.topic}"
+```
+
+Subtopics: ${topic.subtopics.join(”, “)}
+Learning Objectives: ${topic.objectives.join(”; “)}
+
+Structure exactly as follows:
+
+═══════════════════════════════════════════
+DAY 1 LESSON PLAN (1.5 hours)
+═══════════════════════════════════════════
+
+SUBJECT: Science | YEAR: ${year} | TOPIC: ${topic.topic}
+DURATION: 1 hour 30 minutes
+
+LEARNING OBJECTIVES:
+[3 clear, measurable objectives using action verbs]
+
+STEPS TO SUCCESS (Student-Friendly):
+[3-4 “I can…” statements]
+
+RESOURCES:
+[List 5-7 resources including ICT: 1 teacher laptop + projector]
+
+ICT INTEGRATION:
+[How ICT is used — 1 laptop + projector only]
+
+LESSON FLOW:
+
+PRE-LESSON / AfL HOOK (5 min):
+[Engaging question or activity to activate prior knowledge. Include AfL strategy.]
+
+STARTER (10 min):
+[Creative hook — experiment, image, video clip, mystery object, etc.]
+
+MAIN INPUT (30 min):
+[VERY detailed teacher explanation. Include:
+
+- Key vocabulary with definitions
+- Step-by-step modelling
+- Common misconceptions and how to address them
+- Bloom’s questions (LOTS → HOTS) with sample questions
+- Think-Pair-Share or guided discussion moments]
+
+DIFFERENTIATED ACTIVITIES (30 min):
+TIER 1 (LA — Lower Ability): [Different task with scaffolds, sentence starters, word banks]
+TIER 2 (MA — Middle Ability): [Standard task with some challenge]
+TIER 3 (HA — Higher Ability): [Extended task with higher-order thinking]
+
+PLENARY / AfL (15 min):
+[AfL activity to assess understanding — exit ticket, traffic lights, mini-whiteboard, etc.]
+
+AfL EVIDENCE SUMMARY:
+[What evidence will show pupils have met the objectives?]
+
+═══════════════════════════════════════════
+DAY 2 LESSON PLAN (1 hour)
+═══════════════════════════════════════════
+
+DURATION: 1 hour
+
+RECAP OF DAY 1 (AfL) (10 min):
+[Quick AfL recap activity linking to Day 1 learning]
+
+LEARNING OBJECTIVES (Day 2 — Building on Day 1):
+[2-3 deeper objectives — more HOTS focused]
+
+STEPS TO SUCCESS:
+[Student-friendly “I can…” statements for Day 2]
+
+MAIN INPUT (15 min):
+[Build on Day 1 — deeper concepts, real-world connections, HOTS questioning]
+
+DIFFERENTIATED ACTIVITIES (25 min):
+TIER 1 (LA): [Supported task]
+TIER 2 (MA): [Analytical task]
+TIER 3 (HA): [Evaluative/creative task]
+
+PLENARY / AfL (10 min):
+[Strong AfL closure — show learning journey]
+
+═══════════════════════════════════════════
+REFLECTION SECTION
+═══════════════════════════════════════════
+
+A) EVALUATION (AfL Evidence):
+[How will you know pupils have achieved objectives?]
+
+B) WHAT WENT WELL (WWW):
+[Predicted strengths of this lesson]
+
+C) EVEN BETTER IF (EBI) / WAY FORWARD:
+[Planned improvements or considerations]
+
+BLOOM’S TAXONOMY QUESTION BANK:
+Knowledge: [2 questions]
+Comprehension: [2 questions]
+Application: [1 question]
+Analysis: [1 question]
+Evaluation: [1 question]
+Creation: [1 question]`;
+
+```
+try {
+  const result = await callClaude(system, prompt);
+  setLesson(result);
+  setStep("done");
+} catch (e) {
+  setLesson("⚠️ Error generating lesson. Please try again.");
+  setStep("done");
+}
+setLoading(false);
+```
+
+}
+
+return (
+<div>
+<div style={{ marginBottom: 24 }}>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4” }}>AI-POWERED</div>
+<h2 style={{ fontSize: 26, fontWeight: 900, color: “#fff”, margin: 0, fontFamily: “‘Playfair Display’, serif” }}>
+Lesson Plan Generator
+</h2>
+<p style={{ color: “#7a9db5”, fontSize: 13, margin: “4px 0 0” }}>
+BTS-TPA 2.0 · Lesson Scrutiny 2025 · Grade 4–5 Quality
+</p>
+</div>
+
+```
+  <div style={{ display: "flex", gap: 10, marginBottom: 20 }}>
+    {[4, 5, 6].map(y => (
+      <button key={y} onClick={() => { setYear(y); setStep("select"); setLesson(""); }} style={{
+        padding: "8px 20px", borderRadius: 20, border: `1px solid ${y === year ? "#4ecdc4" : "#2a4a5e"}`,
+        background: y === year ? "#4ecdc4" : "transparent",
+        color: y === year ? "#0f2027" : "#7a9db5",
+        fontWeight: 700, cursor: "pointer", fontSize: 13,
+      }}>Year {y}</button>
+    ))}
+  </div>
+
+  {step === "select" && (
+    <div>
+      <div style={{ fontSize: 12, color: "#7a9db5", marginBottom: 14, letterSpacing: 1 }}>SELECT A TOPIC TO GENERATE A LESSON PLAN:</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        {topics.map(topic => (
+          <Card key={topic.topic} style={{ cursor: "pointer", transition: "border 0.2s" }}
+            onClick={() => generateLesson(topic)}>
+            {topic.theme && (
+              <div style={{ fontSize: 10, color: "#ffd93d", letterSpacing: 1, marginBottom: 6 }}>{topic.theme}</div>
+            )}
+            <div style={{ fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 8 }}>{topic.topic}</div>
+            <div style={{ fontSize: 11, color: "#7a9db5", marginBottom: 10 }}>
+              {topic.subtopics.map(s => <span key={s} style={{ marginRight: 8 }}>• {s}</span>)}
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <Badge>Weeks {topic.weeks[0]}–{topic.weeks[topic.weeks.length-1]}</Badge>
+              <Badge color="#ff6b9d">AfL</Badge>
+              <Badge color="#ffd93d">HOTS</Badge>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {step === "loading" && (
+    <Card style={{ textAlign: "center", padding: 48 }}>
+      <div style={{ fontSize: 48, marginBottom: 16 }}>⚗️</div>
+      <div style={{ color: "#4ecdc4", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
+        Generating 2-Day Lesson Plan...
+      </div>
+      <div style={{ color: "#7a9db5", fontSize: 13 }}>
+        {selectedTopic?.topic} · Year {year}
+      </div>
+      <div style={{ marginTop: 20, display: "flex", justifyContent: "center", gap: 8 }}>
+        {["AfL", "Differentiation", "HOTS", "BTS-TPA 2.0"].map(tag => (
+          <Badge key={tag}>{tag}</Badge>
+        ))}
+      </div>
+    </Card>
+  )}
+
+  {step === "done" && lesson && (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+        <div style={{ flex: 1 }}>
+          <span style={{ color: "#fff", fontWeight: 700 }}>{selectedTopic?.topic}</span>
+          <span style={{ color: "#7a9db5", fontSize: 12, marginLeft: 10 }}>Year {year}</span>
+        </div>
+        <button onClick={() => { setStep("select"); setLesson(""); }} style={{
+          background: "transparent", border: "1px solid #2a4a5e", borderRadius: 8,
+          padding: "6px 14px", color: "#7a9db5", cursor: "pointer", fontSize: 12,
+        }}>← Back</button>
+        <button onClick={() => window.print()} style={{
+          background: "#4ecdc4", border: "none", borderRadius: 8,
+          padding: "6px 16px", color: "#0f2027", cursor: "pointer", fontSize: 12, fontWeight: 700,
+        }}>🖨️ Print</button>
+      </div>
+      <Card style={{ maxHeight: 600, overflowY: "auto" }}>
+        <pre style={{
+          whiteSpace: "pre-wrap", color: "#d0e8f5", fontSize: 12, lineHeight: 1.8,
+          fontFamily: "'DM Sans', sans-serif", margin: 0,
+        }}>{lesson}</pre>
+      </Card>
+    </div>
+  )}
+</div>
+```
+
+);
+}
+
+function QuizBuilder({ year, setYear }) {
+const [topic, setTopic] = useState(””);
+const [quizType, setQuizType] = useState(“MCQ”);
+const [numQ, setNumQ] = useState(5);
+const [quiz, setQuiz] = useState(””);
+const [loading, setLoading] = useState(false);
+
+const topics = SYLLABUS[year].map(t => t.topic);
+
+async function generateQuiz() {
+if (!topic) return;
+setLoading(true);
+setQuiz(””);
+
+```
+const system = `You are an expert Brunei Primary Science teacher. Generate clear, curriculum-aligned quizzes. 
+```
+
+For MCQ: provide 4 options (A-D) with the answer marked. For short answer: provide a model answer.
+Format neatly and clearly.`;
+
+```
+const prompt = `Generate ${numQ} ${quizType} questions for Year ${year} Science topic: "${topic}"
+```
+
+Brunei Primary Science Syllabus aligned.
+${quizType === “MCQ”
+? “Format each: Q number. Question\nA) … B) … C) … D) …\n✅ Answer: X\n”
+: “Format each: Q number. Question\n📝 Model Answer: …\n”}
+Include a mix of LOTS (knowledge/comprehension) and HOTS (application/analysis) questions.
+Make questions appropriate for primary school pupils.`;
+
+```
+const result = await callClaude(system, prompt);
+setQuiz(result);
+setLoading(false);
+```
+
+}
+
+return (
+<div>
+<div style={{ marginBottom: 24 }}>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4” }}>AI-GENERATED</div>
+<h2 style={{ fontSize: 26, fontWeight: 900, color: “#fff”, margin: 0, fontFamily: “‘Playfair Display’, serif” }}>Quiz Builder</h2>
+<p style={{ color: “#7a9db5”, fontSize: 13, margin: “4px 0 0” }}>Generate, print, or share curriculum-aligned quizzes</p>
+</div>
+
+```
+  <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 20 }}>
+    <div>
+      <Card>
+        <div style={{ fontSize: 11, color: "#4ecdc4", letterSpacing: 1, marginBottom: 16 }}>QUIZ SETTINGS</div>
+
+        <div style={{ marginBottom: 14 }}>
+          <label style={{ fontSize: 11, color: "#7a9db5", display: "block", marginBottom: 6 }}>YEAR LEVEL</label>
+          <div style={{ display: "flex", gap: 8 }}>
+            {[4, 5, 6].map(y => (
+              <button key={y} onClick={() => { setYear(y); setTopic(""); }} style={{
+                flex: 1, padding: "6px 0", borderRadius: 6, border: `1px solid ${y === year ? "#4ecdc4" : "#2a4a5e"}`,
+                background: y === year ? "#4ecdc4" : "transparent",
+                color: y === year ? "#0f2027" : "#7a9db5",
+                fontWeight: 700, cursor: "pointer", fontSize: 13,
+              }}>Y{y}</button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: 14 }}>
+          <label style={{ fontSize: 11, color: "#7a9db5", display: "block", marginBottom: 6 }}>TOPIC</label>
+          <select value={topic} onChange={e => setTopic(e.target.value)} style={{
+            width: "100%", padding: "8px 10px", background: "#0f2027", border: "1px solid #2a4a5e",
+            borderRadius: 6, color: "#fff", fontSize: 12,
+          }}>
+            <option value="">— Select Topic —</option>
+            {topics.map(t => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </div>
+
+        <div style={{ marginBottom: 14 }}>
+          <label style={{ fontSize: 11, color: "#7a9db5", display: "block", marginBottom: 6 }}>QUIZ TYPE</label>
+          <div style={{ display: "flex", gap: 8 }}>
+            {["MCQ", "Short Answer"].map(t => (
+              <button key={t} onClick={() => setQuizType(t)} style={{
+                flex: 1, padding: "6px 0", borderRadius: 6, border: `1px solid ${quizType === t ? "#ff6b9d" : "#2a4a5e"}`,
+                background: quizType === t ? "#ff6b9d22" : "transparent",
+                color: quizType === t ? "#ff6b9d" : "#7a9db5",
+                fontWeight: 700, cursor: "pointer", fontSize: 11,
+              }}>{t}</button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: 20 }}>
+          <label style={{ fontSize: 11, color: "#7a9db5", display: "block", marginBottom: 6 }}>
+            NUMBER OF QUESTIONS: <span style={{ color: "#4ecdc4" }}>{numQ}</span>
+          </label>
+          <input type="range" min={3} max={15} value={numQ} onChange={e => setNumQ(+e.target.value)}
+            style={{ width: "100%", accentColor: "#4ecdc4" }} />
+        </div>
+
+        <button onClick={generateQuiz} disabled={!topic || loading} style={{
+          width: "100%", padding: "12px 0",
+          background: topic && !loading ? "linear-gradient(135deg,#4ecdc4,#44a8a0)" : "#1e3a4a",
+          border: "none", borderRadius: 8, color: topic ? "#0f2027" : "#4a6a7a",
+          fontWeight: 800, fontSize: 14, cursor: topic ? "pointer" : "not-allowed",
+        }}>{loading ? "Generating..." : "⚡ Generate Quiz"}</button>
+      </Card>
+    </div>
+
+    <div>
+      {!quiz && !loading && (
+        <Card style={{ textAlign: "center", padding: 48 }}>
+          <div style={{ fontSize: 48, marginBottom: 12 }}>❓</div>
+          <div style={{ color: "#7a9db5", fontSize: 14 }}>Configure your quiz settings and click Generate</div>
+        </Card>
+      )}
+      {loading && (
+        <Card style={{ textAlign: "center", padding: 48 }}>
+          <div style={{ fontSize: 48, marginBottom: 12 }}>⚙️</div>
+          <div style={{ color: "#4ecdc4", fontWeight: 700 }}>Building your quiz...</div>
+        </Card>
+      )}
+      {quiz && !loading && (
+        <Card>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+            <div>
+              <span style={{ fontWeight: 700, color: "#fff" }}>{topic}</span>
+              <span style={{ color: "#7a9db5", fontSize: 11, marginLeft: 10 }}>Year {year} · {quizType} · {numQ}Q</span>
+            </div>
+            <div style={{ display: "flex", gap: 8 }}>
+              <button onClick={() => window.print()} style={{
+                background: "#4ecdc4", border: "none", borderRadius: 6,
+                padding: "5px 12px", color: "#0f2027", cursor: "pointer", fontSize: 11, fontWeight: 700,
+              }}>🖨️ Print</button>
+              <button onClick={() => { const b = new Blob([quiz], {type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="quiz.txt"; a.click(); }} style={{
+                background: "#ffd93d22", border: "1px solid #ffd93d44", borderRadius: 6,
+                padding: "5px 12px", color: "#ffd93d", cursor: "pointer", fontSize: 11, fontWeight: 700,
+              }}>⬇️ Download</button>
+            </div>
+          </div>
+          <pre style={{ whiteSpace: "pre-wrap", color: "#d0e8f5", fontSize: 12, lineHeight: 1.9, margin: 0, maxHeight: 500, overflowY: "auto" }}>{quiz}</pre>
+        </Card>
+      )}
+    </div>
+  </div>
+</div>
+```
+
+);
+}
+
+function Resources({ year, setYear }) {
+const [selected, setSelected] = useState(null);
+const [content, setContent] = useState(””);
+const [loading, setLoading] = useState(false);
+const [resType, setResType] = useState(“worksheet”);
+
+const types = [
+{ key: “worksheet”, label: “📋 Classwork Worksheet”, color: “#4ecdc4” },
+{ key: “homework”, label: “🏠 Homework Task”, color: “#ff6b9d” },
+{ key: “notes”, label: “📖 Student Notes”, color: “#ffd93d” },
+{ key: “ppt”, label: “📊 PowerPoint Outline”, color: “#a8ff78” },
+];
+
+async function generate(topic) {
+setSelected(topic);
+setLoading(true);
+setContent(””);
+
+```
+const prompts = {
+  worksheet: `Create a classwork worksheet for Year ${year} Science: "${topic.topic}" (${topic.subtopics.join(", ")}).
+```
+
+Include:
+
+- Title and date fields
+- Learning Objectives (student-friendly)
+- Section A: Fill in the blanks (5 questions with word bank)
+- Section B: Labelling diagram (describe what to draw/label)
+- Section C: Short answer questions (3 questions, differentiated — easy/medium/challenge)
+- A “Reflect” box: What did I learn today?
+  Format clearly for printing.`, homework: `Create a homework task for Year ${year} Science: “${topic.topic}”.
+  Include:
+- Clear instructions
+- 5 questions (mix of MCQ, fill-in, short answer)
+- A HOTS challenge question (optional, marked with ⭐)
+- Parent signature box
+- Due date field
+  Make it engaging and achievable in 20–30 minutes.`, notes: `Create student-friendly notes for Year ${year} Science: “${topic.topic}” (${topic.subtopics.join(”, “)}).
+  Include:
+- Key vocabulary with definitions (in a glossary box)
+- Bullet-point summaries for each subtopic
+- “Did You Know?” fun fact
+- Diagrams described in text (e.g., [DIAGRAM: food chain with labels])
+- Summary mind-map outline
+  Write in simple, clear English suitable for primary pupils.`, ppt: `Create a PowerPoint slide outline for Year ${year} Science: “${topic.topic}”.
+  Include these slides:
+
+1. Title Slide — Topic, Year level, icons/images suggestion
+1. Learning Objectives (3 bullet points)
+1. Starter Activity — describe the hook
+1. Key Vocabulary (5–7 terms with definitions)
+   5–8. Main Content slides (one per subtopic — include what to explain, diagrams, examples)
+1. Activity Instructions — Tier 1 / Tier 2 / Tier 3
+1. AfL Plenary — exit ticket or question
+1. Summary / Key Points Recap
+1. Homework Slide
+
+For each slide: list the title, main points/content, and any visual/video link suggestions.`,
+};
+
+```
+const system = "You are an expert Brunei Primary Science teacher. Create high-quality, curriculum-aligned teaching materials that are practical, engaging, and formatted for classroom use.";
+const result = await callClaude(system, prompts[resType]);
+setContent(result);
+setLoading(false);
+```
+
+}
+
+return (
+<div>
+<div style={{ marginBottom: 24 }}>
+<div style={{ fontSize: 11, letterSpacing: 3, color: “#4ecdc4” }}>TEACHING MATERIALS</div>
+<h2 style={{ fontSize: 26, fontWeight: 900, color: “#fff”, margin: 0, fontFamily: “‘Playfair Display’, serif” }}>Resources Generator</h2>
+<p style={{ color: “#7a9db5”, fontSize: 13, margin: “4px 0 0” }}>Worksheets · Notes · Homework · PowerPoint Outlines</p>
+</div>
+
+```
+  <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
+    <div style={{ display: "flex", gap: 8 }}>
+      {[4, 5, 6].map(y => (
+        <button key={y} onClick={() => { setYear(y); setSelected(null); setContent(""); }} style={{
+          padding: "8px 16px", borderRadius: 20, border: `1px solid ${y === year ? "#4ecdc4" : "#2a4a5e"}`,
+          background: y === year ? "#4ecdc4" : "transparent",
+          color: y === year ? "#0f2027" : "#7a9db5",
+          fontWeight: 700, cursor: "pointer", fontSize: 12,
+        }}>Year {y}</button>
+      ))}
+    </div>
+    <div style={{ display: "flex", gap: 8 }}>
+      {types.map(t => (
+        <button key={t.key} onClick={() => { setResType(t.key); setSelected(null); setContent(""); }} style={{
+          padding: "8px 12px", borderRadius: 20, border: `1px solid ${resType === t.key ? t.color : "#2a4a5e"}`,
+          background: resType === t.key ? t.color + "22" : "transparent",
+          color: resType === t.key ? t.color : "#7a9db5",
+          fontWeight: 700, cursor: "pointer", fontSize: 11,
+        }}>{t.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {!content && !loading && (
+    <div>
+      <div style={{ fontSize: 11, color: "#7a9db5", marginBottom: 14, letterSpacing: 1 }}>SELECT A TOPIC:</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+        {SYLLABUS[year].map(topic => (
+          <Card key={topic.topic} style={{ cursor: "pointer" }} onClick={() => generate(topic)}>
+            <div style={{ fontWeight: 700, color: "#fff", fontSize: 13, marginBottom: 6 }}>{topic.topic}</div>
+            <div style={{ fontSize: 11, color: "#7a9db5" }}>Weeks {topic.weeks[0]}–{topic.weeks[topic.weeks.length-1]}</div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {loading && (
+    <Card style={{ textAlign: "center", padding: 48 }}>
+      <div style={{ fontSize: 48, marginBottom: 12 }}>📄</div>
+      <div style={{ color: "#4ecdc4", fontWeight: 700 }}>Generating {types.find(t=>t.key===resType)?.label}...</div>
+      <div style={{ color: "#7a9db5", fontSize: 13, marginTop: 6 }}>{selected?.topic}</div>
+    </Card>
+  )}
+
+  {content && !loading && (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+        <button onClick={() => { setContent(""); setSelected(null); }} style={{
+          background: "transparent", border: "1px solid #2a4a5e", borderRadius: 8,
+          padding: "6px 14px", color: "#7a9db5", cursor: "pointer", fontSize: 12,
+        }}>← Back</button>
+        <span style={{ color: "#fff", fontWeight: 700 }}>{selected?.topic}</span>
+        <span style={{ color: "#7a9db5", fontSize: 11 }}>{types.find(t=>t.key===resType)?.label}</span>
+        <div style={{ flex: 1 }} />
+        <button onClick={() => window.print()} style={{
+          background: "#4ecdc4", border: "none", borderRadius: 6,
+          padding: "5px 14px", color: "#0f2027", cursor: "pointer", fontSize: 11, fontWeight: 700,
+        }}>🖨️ Print</button>
+        <button onClick={() => { const b = new Blob([content], {type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="resource.txt"; a.click(); }} style={{
+          background: "#ffd93d22", border: "1px solid #ffd93d44", borderRadius: 6,
+          padding: "5px 12px", color: "#ffd93d", cursor: "pointer", fontSize: 11, fontWeight: 700,
+        }}>⬇️ Download</button>
+      </div>
+      <Card style={{ maxHeight: 600, overflowY: "auto" }}>
+        <pre style={{ whiteSpace: "pre-wrap", color: "#d0e8f5", fontSize: 12, lineHeight: 1.9, margin: 0 }}>{content}</pre>
+      </Card>
+    </div>
+  )}
+</div>
+```
+
+);
+}
+
+// ─── APP ──────────────────────────────────────────────────────────────────────
+
+export default function App() {
+const [active, setActive] = useState(“Dashboard”);
+const [year, setYear] = useState(4);
+const [selectedWeek, setSelectedWeek] = useState(null);
+
+const pages = {
+Dashboard: <Dashboard setActive={setActive} setYear={setYear} setSelectedWeek={setSelectedWeek} />,
+“Scheme of Work”: <SchemeOfWork year={year} setYear={setYear} />,
+“Lesson Generator”: <LessonGenerator year={year} setYear={setYear} />,
+“Quiz Builder”: <QuizBuilder year={year} setYear={setYear} />,
+Resources: <Resources year={year} setYear={setYear} />,
+};
+
+return (
+<>
+<style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap'); * { box-sizing: border-box; margin: 0; padding: 0; } body { background: #0d1b26; font-family: 'DM Sans', sans-serif; } ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: #0f2027; } ::-webkit-scrollbar-thumb { background: #2a4a5e; border-radius: 3px; } select option { background: #0f2027; } @media print { aside { display: none !important; } .no-print { display: none !important; } body { background: white; color: black; } pre { color: black !important; } }`}</style>
+<div style={{ display: “flex”, minHeight: “100vh”, background: “#0d1b26” }}>
+<Sidebar active={active} setActive={setActive} />
+<main style={{ flex: 1, padding: “32px 36px”, overflowY: “auto” }}>
+{pages[active]}
+</main>
+</div>
+</>
+);
+}
